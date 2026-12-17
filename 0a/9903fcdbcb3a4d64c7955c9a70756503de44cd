@@ -1,0 +1,19 @@
+crates/dbt-adapter-engine/src/query_comment/undefined_node_tests.rs
+  s_705945f622e4b3::t_01789feceab0b5 71-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a9903fcdbcb3a4d64c7955c9a70756503de44cd",
+  "prompts": {},
+  "sessions": {
+    "s_705945f622e4b3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2847a-8277-7d02-9978-7094c0a035c6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Jesse Dobbelaere <jesse@dobbelae.re>"
+    }
+  }
+}
