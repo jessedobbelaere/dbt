@@ -1,0 +1,7 @@
+kind: Fixes
+body: Fix default query comments when `node` is undefined so microbatch models can find existing tables and avoid reprocessing all batches.
+time: 2026-12-17T15:53:48.938611+01:00
+custom:
+    author: jessedobbelaere
+    issue: ""
+    project: dbt-core

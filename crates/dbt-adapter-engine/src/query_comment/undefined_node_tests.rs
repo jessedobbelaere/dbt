@@ -69,6 +69,30 @@ fn test_default_query_comments_render_without_node_in_context() {
 }
 
 #[test]
+fn test_default_query_comments_render_without_node_or_connection_name() {
+    for (name, template) in TEMPLATES {
+        let comment = render(
+            template,
+            context! {
+                dbt_version => "2.0.0",
+                target => target(),
+                invocation_id => "11111111-2222-4333-8444-555555555555",
+            },
+        )
+        .unwrap_or_else(|err| {
+            panic!("{name} query comment failed during a metadata lookup: {err:#}")
+        });
+
+        assert_eq!(
+            comment.get("connection_name"),
+            Some(&JsonValue::Null),
+            "{name}"
+        );
+        assert!(comment.get("node_id").is_none(), "{name}");
+    }
+}
+
+#[test]
 fn test_default_query_comments_still_include_node_id_with_node() {
     for (name, template) in TEMPLATES {
         let comment = render(
