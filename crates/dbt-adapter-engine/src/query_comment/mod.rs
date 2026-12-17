@@ -15,6 +15,9 @@ use crate::query_comment::databricks::DATABRICKS_QUERY_COMMENT;
 
 pub mod databricks;
 
+#[cfg(test)]
+mod undefined_node_tests;
+
 // Reference: https://github.com/dbt-labs/dbt-adapters/blob/317e809abd19026d3784e04281b307c5e6a9d469/dbt-adapters/src/dbt/adapters/contracts/connection.py#L197
 const DEFAULT_QUERY_COMMENT: &str = "
 {%- set comment_dict = {} -%}
@@ -24,7 +27,7 @@ const DEFAULT_QUERY_COMMENT: &str = "
     profile_name=target.get('profile_name'),
     target_name=target.get('target_name'),
 ) -%}
-{%- if node is not none -%}
+{%- if node is defined and node is not none -%}
   {%- do comment_dict.update(
     node_id=node.unique_id,
   ) -%}
@@ -45,7 +48,7 @@ const DEFAULT_QUERY_COMMENT_WITH_CLOUD: &str = "
     profile_name=target.get('profile_name'),
     target_name=target.get('target_name'),
 ) -%}
-{%- if node is not none -%}
+{%- if node is defined and node is not none -%}
   {%- do comment_dict.update(
     node_id=node.unique_id,
   ) -%}

@@ -1,0 +1,7 @@
+kind: Fixes
+body: Render the default query comments when `node` is undefined, so empty-state `get_relation` calls (such as the microbatch `is_incremental` check) no longer fail and reprocess all batches.
+time: 2026-12-17T15:30:08.000000+01:00
+custom:
+    author: jessedobbelaere
+    issue: ""
+    project: dbt-core

@@ -12,7 +12,7 @@ pub(super) const DATABRICKS_QUERY_COMMENT: &str = "
     target_name=target.get('target_name'),
     invocation_id=invocation_id,
 ) -%}
-{%- if node is not none -%}
+{%- if node is defined and node is not none -%}
   {%- do comment_dict.update(
     node_id=node.unique_id,
   ) -%}
